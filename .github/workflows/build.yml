@@ -1,0 +1,13 @@
+name: probe
+on: push
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: build
+        run: cargo build
+      - name: run
+        run: timeout 90 ./target/debug/wa-rust-probe || true
